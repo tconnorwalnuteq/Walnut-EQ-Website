@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+  <meta name="description" content="Walnut EQ Privacy & Security Center — how we collect, protect, and govern employee wellness data. SOC 2 certified. Non-clinical by design.">
+  <meta property="og:title" content="Privacy & Security Center — Walnut EQ">
+  <meta property="og:description" content="How Walnut EQ protects your employee data. SOC 2 Type 1 certified. No PHI collected. No data sold. Ever.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.walnuteq.com/privacy.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy & Security — Walnut EQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --teal:        #2AA8A8;
+  --teal-dark:   #1D7A7A;
+  --teal-mid:    #3BBDBD;
+  --teal-light:  #D6F2F2;
+  --teal-pale:   #EEF9F9;
+  --orange:      #F0A030;
+  --orange-dark: #C07818;
+  --orange-pale: #FEF3E0;
+  --charcoal:    #1C2B2B;
+  --charcoal2:   #243535;
+  --text-dark:   #1A2A2A;
+  --text-mid:    #4A5E5E;
+  --text-muted:  #7A9090;
+  --white:       #FFFFFF;
+  --surface:     #F5FEFE;
+  --border:      rgba(42,168,168,0.16);
+  --green:       #2E9E5B;
+  --green-pale:  #E8F7EF;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Nunito', sans-serif; color: var(--text-dark); background: var(--surface); line-height: 1.6; overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(255,255,255,0.97); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 5%; height: 70px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-mark { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--teal), var(--orange)); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.nav-wordmark { font-size: 19px; font-weight: 900; }
+.nav-wordmark .w { color: var(--teal-dark); }
+.nav-wordmark .e { color: var(--orange); }
+.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+.nav-links a { font-size: 14px; font-weight: 600; color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--teal); }
+.nav-back { color: var(--teal) !important; display: flex; align-items: center; gap: 6px; }
+.nav-demo { background: var(--orange); color: white !important; padding: 9px 22px; border-radius: 100px; font-weight: 700 !important; transition: background 0.2s !important; }
+.nav-demo:hover { background: var(--orange-dark) !important; }
+
+/* ── HERO ── */
+.page-hero {
+  background: var(--charcoal);
+  padding: 120px 5% 80px;
+  position: relative; overflow: hidden;
+}
+.hero-orb { position: absolute; border-radius: 50%; pointer-events: none; }
+.hero-orb1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(42,168,168,0.15) 0%, transparent 65%); top: -200px; right: -100px; }
+.hero-orb2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(240,160,48,0.1) 0%, transparent 65%); bottom: -150px; left: -60px; }
+.hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 2; }
+.page-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(42,168,168,0.15); border: 1px solid rgba(42,168,168,0.3); color: var(--teal-mid); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 16px; border-radius: 100px; margin-bottom: 24px; }
+.page-title { font-size: clamp(34px, 4vw, 52px); font-weight: 900; color: white; line-height: 1.1; letter-spacing: -0.5px; margin-bottom: 16px; }
+.page-title .teal { color: var(--teal-mid); }
+.page-sub { font-size: 18px; color: rgba(255,255,255,0.65); line-height: 1.75; max-width: 640px; margin-bottom: 40px; }
+.page-sub strong { color: rgba(255,255,255,0.9); font-weight: 700; }
+.last-updated { font-size: 13px; color: rgba(255,255,255,0.38); margin-top: 8px; }
+
+/* SOC 2 banner in hero */
+.soc-hero-badges { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 36px; }
+.soc-badge {
+  display: flex; align-items: center; gap: 14px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 16px; padding: 14px 20px;
+  transition: background 0.2s;
+}
+.soc-badge:hover { background: rgba(255,255,255,0.09); }
+.soc-badge-icon { font-size: 28px; line-height: 1; }
+.soc-badge-text {}
+.soc-badge-title { font-size: 15px; font-weight: 800; color: white; }
+.soc-badge-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 1px; }
+.soc-badge.certified .soc-badge-title { color: #5DD68A; }
+.soc-badge.scheduled .soc-badge-title { color: var(--orange); }
+
+/* ── LAYOUT ── */
+.page-body { max-width: 1100px; margin: 0 auto; padding: 80px 5%; display: grid; grid-template-columns: 240px 1fr; gap: 64px; align-items: start; }
+
+/* ── STICKY SIDEBAR ── */
+.sidebar { position: sticky; top: 90px; }
+.sidebar-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+.sidebar-nav { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.sidebar-nav a { display: block; font-size: 14px; font-weight: 600; color: var(--text-mid); text-decoration: none; padding: 7px 12px; border-radius: 8px; border-left: 2px solid transparent; transition: all 0.18s; }
+.sidebar-nav a:hover { color: var(--teal-dark); background: var(--teal-pale); border-left-color: var(--teal); }
+.sidebar-nav a.active { color: var(--teal-dark); background: var(--teal-pale); border-left-color: var(--teal); }
+.sidebar-divider { height: 1px; background: var(--border); margin: 12px 0; }
+.sidebar-contact { background: var(--teal-pale); border-radius: 14px; padding: 16px; border: 1px solid var(--border); margin-top: 20px; }
+.sidebar-contact-title { font-size: 13px; font-weight: 700; color: var(--teal-dark); margin-bottom: 6px; }
+.sidebar-contact-text { font-size: 12px; color: var(--text-mid); line-height: 1.55; margin-bottom: 10px; }
+.sidebar-contact a { font-size: 13px; font-weight: 700; color: var(--teal); text-decoration: none; display: flex; align-items: center; gap: 4px; }
+.sidebar-contact a:hover { color: var(--teal-dark); }
+
+/* ── CONTENT ── */
+.content { min-width: 0; }
+
+/* Section */
+.priv-section { margin-bottom: 64px; scroll-margin-top: 90px; }
+.priv-section:last-child { margin-bottom: 0; }
+
+.section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1.5px solid var(--border); }
+.section-icon { width: 48px; height: 48px; min-width: 48px; border-radius: 14px; background: var(--teal-pale); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+.section-num { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 2px; }
+.section-title { font-size: 22px; font-weight: 800; color: var(--text-dark); letter-spacing: -0.2px; }
+
+.priv-lead { font-size: 16px; color: var(--text-mid); line-height: 1.75; margin-bottom: 24px; }
+.priv-body { font-size: 15px; color: var(--text-mid); line-height: 1.8; }
+.priv-body p { margin-bottom: 14px; }
+.priv-body p:last-child { margin-bottom: 0; }
+.priv-body strong { color: var(--text-dark); font-weight: 700; }
+
+/* Callout boxes */
+.callout { border-radius: 16px; padding: 20px 22px; margin: 24px 0; display: flex; gap: 14px; align-items: flex-start; }
+.callout-green { background: var(--green-pale); border: 1px solid rgba(46,158,91,0.2); }
+.callout-teal { background: var(--teal-pale); border: 1px solid var(--border); }
+.callout-orange { background: var(--orange-pale); border: 1px solid rgba(240,160,48,0.2); }
+.callout-icon { font-size: 22px; line-height: 1; margin-top: 1px; flex-shrink: 0; }
+.callout-text { font-size: 14px; line-height: 1.65; }
+.callout-green .callout-text { color: #1A6035; }
+.callout-teal .callout-text { color: var(--teal-dark); }
+.callout-orange .callout-text { color: var(--orange-dark); }
+.callout-text strong { font-weight: 700; }
+
+/* Data table */
+.data-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+.data-table th { background: var(--teal-pale); color: var(--teal-dark); font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; padding: 11px 14px; text-align: left; border-bottom: 1.5px solid var(--border); }
+.data-table th:first-child { border-radius: 10px 0 0 0; }
+.data-table th:last-child { border-radius: 0 10px 0 0; }
+.data-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text-mid); line-height: 1.55; }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td { background: rgba(42,168,168,0.03); }
+.tag { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 100px; white-space: nowrap; }
+.tag-yes { background: var(--teal-light); color: var(--teal-dark); }
+.tag-no { background: #F0F4F4; color: var(--text-muted); }
+.tag-controlled { background: var(--orange-pale); color: var(--orange-dark); }
+.tag-shared { background: #FDE8E8; color: #A03030; }
+.tag-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+/* SOC2 detail cards */
+.soc-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.soc-card { border-radius: 16px; padding: 24px; border: 1.5px solid var(--border); }
+.soc-card.active { background: var(--green-pale); border-color: rgba(46,158,91,0.25); }
+.soc-card.pending { background: var(--orange-pale); border-color: rgba(240,160,48,0.25); }
+.soc-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.soc-cert-icon { font-size: 28px; }
+.soc-cert-name { font-size: 16px; font-weight: 800; }
+.soc-card.active .soc-cert-name { color: var(--green); }
+.soc-card.pending .soc-cert-name { color: var(--orange-dark); }
+.soc-status { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2px; }
+.soc-card.active .soc-status { color: rgba(46,158,91,0.7); }
+.soc-card.pending .soc-status { color: rgba(192,120,24,0.7); }
+.soc-desc { font-size: 13px; line-height: 1.65; }
+.soc-card.active .soc-desc { color: #1A6035; }
+.soc-card.pending .soc-desc { color: var(--orange-dark); }
+.soc-divider { height: 1px; background: currentColor; opacity: 0.15; margin: 12px 0; }
+.soc-detail { font-size: 12px; font-weight: 600; }
+.soc-card.active .soc-detail { color: rgba(46,158,91,0.8); }
+.soc-card.pending .soc-detail { color: rgba(192,120,24,0.8); }
+
+/* Trust criteria */
+.criteria-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+.criteria-item { background: var(--teal-pale); border-radius: 12px; padding: 16px; border: 1px solid var(--border); text-align: center; }
+.criteria-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+.criteria-name { font-size: 13px; font-weight: 700; color: var(--teal-dark); margin-bottom: 4px; }
+.criteria-desc { font-size: 11px; color: var(--text-muted); line-height: 1.45; }
+
+/* Rights list */
+.rights-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+.rights-list li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--text-mid); line-height: 1.6; }
+.rights-dot { width: 22px; height: 22px; min-width: 22px; border-radius: 50%; background: var(--teal-pale); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--teal-dark); font-size: 11px; font-weight: 700; margin-top: 1px; }
+
+/* Contact card at bottom */
+.contact-card { background: var(--charcoal); border-radius: 24px; padding: 40px; margin-top: 24px; display: flex; align-items: center; gap: 40px; }
+.contact-card-text { flex: 1; }
+.contact-card-title { font-size: 20px; font-weight: 800; color: white; margin-bottom: 8px; }
+.contact-card-sub { font-size: 15px; color: rgba(255,255,255,0.6); line-height: 1.65; }
+.btn-orange-sm { background: var(--orange); color: white; padding: 12px 28px; border-radius: 100px; font-size: 15px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background 0.2s, transform 0.15s; display: inline-block; flex-shrink: 0; }
+.btn-orange-sm:hover { background: var(--orange-dark); transform: translateY(-2px); }
+
+/* ── FOOTER ── */
+footer { background: #111E1E; padding: 40px 5%; margin-top: 0; }
+.footer-in { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+.footer-brand { display: flex; align-items: center; gap: 10px; }
+.footer-mark-sm { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,var(--teal),var(--orange)); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+.footer-wm { font-size: 15px; font-weight: 900; }
+.footer-wm .w { color: var(--teal-mid); }
+.footer-wm .e { color: var(--orange); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--teal-mid); }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.hero-inner > * { animation: fadeUp 0.6s ease both; }
+.hero-inner > *:nth-child(1){animation-delay:0.05s}
+.hero-inner > *:nth-child(2){animation-delay:0.12s}
+.hero-inner > *:nth-child(3){animation-delay:0.19s}
+.hero-inner > *:nth-child(4){animation-delay:0.26s}
+.hero-inner > *:nth-child(5){animation-delay:0.33s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:880px){
+  .page-body{grid-template-columns:1fr;gap:40px}
+  .sidebar{position:static;top:auto}
+  .sidebar-nav{flex-direction:row;flex-wrap:wrap;gap:8px}
+  .sidebar-nav a{border-left:none;border-bottom:2px solid transparent;border-radius:8px 8px 0 0;padding:6px 10px}
+  .sidebar-nav a:hover,.sidebar-nav a.active{border-bottom-color:var(--teal);border-left:none}
+  .soc-cards{grid-template-columns:1fr}
+  .criteria-grid{grid-template-columns:1fr 1fr}
+  .contact-card{flex-direction:column;gap:20px;text-align:center}
+  nav .nav-links li:not(:last-child){display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-brand">
+    <div class="nav-mark">🧠</div>
+    <div class="nav-wordmark"><span class="w">WALNUT&nbsp;</span><span class="e">EQ</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="nav-back">← Back to site</a></li>
+    <li><a href="index.html#pricing">Pricing</a></li>
+    <li><a href="index.html#faq">FAQ</a></li>
+    <li><a href="index.html#contact" class="nav-demo">Request a Demo</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-orb hero-orb1"></div>
+  <div class="hero-orb hero-orb2"></div>
+  <div class="hero-inner">
+    <div class="page-eyebrow">🔒 Privacy &amp; Security Center</div>
+    <h1 class="page-title">Security you can verify.<br><span class="teal">Privacy by design.</span></h1>
+    <p class="page-sub">Walnut EQ was built from day one to keep employee data out of clinical territory. We hold ourselves to independently audited security standards — and we publish exactly what we do, what we collect, and how we protect it so your procurement team never has to guess.</p>
+    <p class="last-updated">Last updated: May 2026 &nbsp;·&nbsp; Walnut EQ &nbsp;·&nbsp; Governing law: State of Delaware</p>
+
+    <div class="soc-hero-badges">
+      <div class="soc-badge certified">
+        <div class="soc-badge-icon">🏅</div>
+        <div class="soc-badge-text">
+          <div class="soc-badge-title">SOC 2 Type 1 Certified</div>
+          <div class="soc-badge-sub">Security controls independently verified</div>
+        </div>
+      </div>
+      <div class="soc-badge scheduled">
+        <div class="soc-badge-icon">📋</div>
+        <div class="soc-badge-text">
+          <div class="soc-badge-title">SOC 2 Type 2 In Progress</div>
+          <div class="soc-badge-sub">Continuous monitoring audit scheduled</div>
+        </div>
+      </div>
+      <div class="soc-badge">
+        <div class="soc-badge-icon">🚫</div>
+        <div class="soc-badge-text">
+          <div class="soc-badge-title">No PHI. No HIPAA Scope.</div>
+          <div class="soc-badge-sub">Designed to stay outside clinical data territory</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-label">On this page</div>
+    <ul class="sidebar-nav">
+      <li><a href="#soc2" class="active">SOC 2 Certification</a></li>
+      <li><a href="#what-we-collect">What We Collect</a></li>
+      <li><a href="#what-we-dont">What We Don't Collect</a></li>
+      <li><a href="#data-control">Who Controls Your Data</a></li>
+      <li><a href="#how-we-protect">How We Protect It</a></li>
+      <li><a href="#infrastructure">Infrastructure &amp; Encryption</a></li>
+      <li><a href="#subprocessors">Subprocessors</a></li>
+      <li><a href="#vuln-mgmt">Vulnerability Management</a></li>
+      <li><a href="#access-control">Access Control</a></li>
+      <li><a href="#incident-response">Incident Response</a></li>
+      <li><a href="#data-sharing">Data Sharing</a></li>
+      <li><a href="#retention">Data Retention</a></li>
+      <li><a href="#employee-rights">Employee Rights</a></li>
+      <li><a href="#non-clinical">Non-Clinical Statement</a></li>
+      <li><a href="#governing-law">Governing Law</a></li>
+      <li><a href="#contact-privacy">Contact Us</a></li>
+    </ul>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-contact">
+      <div class="sidebar-contact-title">Security &amp; privacy questions?</div>
+      <div class="sidebar-contact-text">We respond to all inquiries SOC 2 report available under NDA.</div>
+      <a href="mailto:support@walnuteq.com">support@walnuteq.com →</a>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <main class="content">
+
+    <!-- 1. SOC 2 -->
+    <section class="priv-section" id="soc2">
+      <div class="section-header">
+        <div class="section-icon">🏅</div>
+        <div>
+          <div class="section-num">Section 01</div>
+          <h2 class="section-title">SOC 2 Certification</h2>
+        </div>
+      </div>
+
+      <p class="priv-lead">Walnut EQ has completed an independent SOC 2 Type 1 audit and has scheduled its SOC 2 Type 2 audit — demonstrating our commitment to security, availability, and confidentiality from the earliest stages of the company.</p>
+
+      <div class="soc-cards">
+        <div class="soc-card active">
+          <div class="soc-card-header">
+            <div class="soc-cert-icon">✅</div>
+            <div>
+              <div class="soc-status">Achieved</div>
+              <div class="soc-cert-name">SOC 2 Type 1</div>
+            </div>
+          </div>
+          <p class="soc-desc">An independent auditor has evaluated and confirmed that our security controls are suitably designed and implemented as of a specific point in time.</p>
+          <div class="soc-divider"></div>
+          <p class="soc-detail">Controls assessed: Security · Availability · Confidentiality</p>
+        </div>
+        <div class="soc-card pending">
+          <div class="soc-card-header">
+            <div class="soc-cert-icon">🗓️</div>
+            <div>
+              <div class="soc-status">Scheduled</div>
+              <div class="soc-cert-name">SOC 2 Type 2</div>
+            </div>
+          </div>
+          <p class="soc-desc">Our Type 2 audit is scheduled and will verify that our security controls operate effectively over a continuous monitoring period — the highest standard for operational security.</p>
+          <div class="soc-divider"></div>
+          <p class="soc-detail">Continuous monitoring period · Full operational audit</p>
+        </div>
+      </div>
+
+      <div class="callout callout-teal" style="margin-top:24px">
+        <div class="callout-icon">ℹ️</div>
+        <div class="callout-text"><strong>What this means for procurement:</strong> SOC 2 Type 1 confirms our security architecture is sound. Type 2 — currently scheduled — will confirm those controls operate continuously over time. Enterprise buyers can request our SOC 2 report by contacting <a href="mailto:support@walnuteq.com" style="color:var(--teal-dark);font-weight:700">support@walnuteq.com</a>.</div>
+      </div>
+
+      <div style="margin-top:28px">
+        <p class="priv-body" style="font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:12px">SOC 2 Trust Service Criteria covered:</p>
+        <div class="criteria-grid">
+          <div class="criteria-item">
+            <span class="criteria-icon">🔒</span>
+            <div class="criteria-name">Security</div>
+            <div class="criteria-desc">Systems protected against unauthorized access and disclosure</div>
+          </div>
+          <div class="criteria-item">
+            <span class="criteria-icon">⚡</span>
+            <div class="criteria-name">Availability</div>
+            <div class="criteria-desc">Platform is available for operation and use as committed</div>
+          </div>
+          <div class="criteria-item">
+            <span class="criteria-icon">🛡️</span>
+            <div class="criteria-name">Confidentiality</div>
+            <div class="criteria-desc">Information designated as confidential is protected</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. What We Collect -->
+    <section class="priv-section" id="what-we-collect">
+      <div class="section-header">
+        <div class="section-icon">📋</div>
+        <div>
+          <div class="section-num">Section 02</div>
+          <h2 class="section-title">What We Collect</h2>
+        </div>
+      </div>
+
+      <p class="priv-lead">Walnut EQ collects only what is necessary to deliver the service. We do not collect health records, clinical data, or any information that would make us a covered entity under HIPAA.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Purpose</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Employee name &amp; phone number</strong></td>
+            <td>Platform enrollment and SMS message delivery</td>
+            <td><span class="tag tag-yes"><span class="tag-dot"></span>Collected</span></td>
+          </tr>
+          <tr>
+            <td><strong>Voluntary survey responses</strong></td>
+            <td>General wellness and readiness signals; aggregated for employer dashboard</td>
+            <td><span class="tag tag-yes"><span class="tag-dot"></span>Collected</span></td>
+          </tr>
+          <tr>
+            <td><strong>SMS engagement data</strong></td>
+            <td>Message delivery confirmation, participation rates, streak tracking</td>
+            <td><span class="tag tag-yes"><span class="tag-dot"></span>Collected</span></td>
+          </tr>
+          <tr>
+            <td><strong>Message timing preferences</strong> (Plus plan)</td>
+            <td>Delivering messages at employee's chosen time of day</td>
+            <td><span class="tag tag-yes"><span class="tag-dot"></span>Collected</span></td>
+          </tr>
+          <tr>
+            <td><strong>Curriculum selections</strong> (Plus plan)</td>
+            <td>Personalizing content streams to employee's chosen topics</td>
+            <td><span class="tag tag-yes"><span class="tag-dot"></span>Collected</span></td>
+          </tr>
+          <tr>
+            <td><strong>Company admin credentials</strong></td>
+            <td>Platform access, employee enrollment management, dashboard access</td>
+            <td><span class="tag tag-controlled"><span class="tag-dot"></span>Company-controlled</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-green">
+        <div class="callout-icon">✅</div>
+        <div class="callout-text"><strong>Survey responses are general wellness signals only.</strong> Questions cover topics like readiness, energy levels, and general mood — not clinical mental health assessments, diagnoses, or treatment-related information. No response is ever tied to a named individual in any employer-facing report.</div>
+      </div>
+    </section>
+
+    <!-- 3. What We Don't Collect -->
+    <section class="priv-section" id="what-we-dont">
+      <div class="section-header">
+        <div class="section-icon">🚫</div>
+        <div>
+          <div class="section-num">Section 03</div>
+          <h2 class="section-title">What We Never Collect</h2>
+        </div>
+      </div>
+
+      <p class="priv-lead">This is arguably more important than what we do collect. Walnut EQ was deliberately architected to stay outside clinical data territory — which means there is an entire category of sensitive information we simply do not touch.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Data Type</th>
+            <th>Why It Matters</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Medical or health records</strong></td>
+            <td>Would require HIPAA compliance and BAA agreements</td>
+            <td><span class="tag tag-no"><span class="tag-dot"></span>Never collected</span></td>
+          </tr>
+          <tr>
+            <td><strong>Protected Health Information (PHI)</strong></td>
+            <td>Would classify Walnut EQ as a HIPAA covered entity</td>
+            <td><span class="tag tag-no"><span class="tag-dot"></span>Never collected</span></td>
+          </tr>
+          <tr>
+            <td><strong>Clinical diagnoses or treatment data</strong></td>
+            <td>Walnut EQ is not a clinical or healthcare provider</td>
+            <td><span class="tag tag-no"><span class="tag-dot"></span>Never collected</span></td>
+          </tr>
+          <tr>
+            <td><strong>Therapy session notes</strong></td>
+            <td>We do not provide therapy or clinical mental health services</td>
+            <td><span class="tag tag-no"><span class="tag-dot"></span>Never collected</span></td>
+          </tr>
+          <tr>
+            <td><strong>Prescription or medication data</strong></td>
+            <td>Outside scope of our educational platform</td>
+            <td><span class="tag tag-no"><span class="tag-dot"></span>Never collected</span></td>
+          </tr>
+          <tr>
+            <td><strong>Individual survey responses linked to named employees</strong></td>
+            <td>Employer dashboards show aggregated, anonymized data only</td>
+            <td><span class="tag tag-no"><span class="tag-dot"></span>Never in employer reports</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-green">
+        <div class="callout-icon">🛡️</div>
+        <div class="callout-text"><strong>Because we never collect clinical data, there are no therapy notes, no health records, and nothing that can ever be subpoenaed in an employment dispute.</strong> This is a deliberate architectural choice — not just a compliance position.</div>
+      </div>
+    </section>
+
+    <!-- 4. Data Control -->
+    <section class="priv-section" id="data-control">
+      <div class="section-header">
+        <div class="section-icon">🏢</div>
+        <div>
+          <div class="section-num">Section 04</div>
+          <h2 class="section-title">Who Controls Your Data</h2>
+        </div>
+      </div>
+
+      <p class="priv-lead">Walnut EQ is the platform host. Your organization is the data controller. This distinction is fundamental to how we operate.</p>
+
+      <div class="priv-body">
+        <p><strong>Your company admin governs all employee data on the platform.</strong> This means your organization decides who is enrolled, what data is retained, and how platform settings are configured. Walnut EQ does not access, alter, or use your employee data for purposes outside of delivering the service as described in your Master Services Agreement.</p>
+        <p><strong>Employee data belongs to the employer organization, not to Walnut EQ.</strong> Upon termination of your agreement, data handling will be conducted in accordance with the terms of your Master Services Agreement.</p>
+        <p><strong>Walnut EQ is a push benefit.</strong> Employees are enrolled by their company admin and begin receiving messages automatically — no opt-in required, just like other employer-provided benefits. Employees may opt out at any time by replying STOP to any message. Opting out does not affect their employment or access to other benefits.</p>
+        <p><strong>Survey response data is owned by Walnut EQ.</strong> Aggregated and anonymized survey responses collected through the platform are owned by Walnut EQ and used solely to generate the wellness and readiness insights surfaced in your employer dashboard. This data is always held in strict confidence — it is never sold, licensed, shared with third parties, or used for any purpose outside of delivering the service to your organization.</p>
+      </div>
+
+      <div class="callout callout-green">
+        <div class="callout-icon">🔒</div>
+        <div class="callout-text"><strong>Survey data is never sold or shared.</strong> Walnut EQ does not sell, license, or share aggregated survey response data with any third party under any circumstances. It exists solely to give your organization meaningful insight into workforce wellness — nothing else.</div>
+      </div>
+
+      <div class="callout callout-teal">
+        <div class="callout-icon">🔑</div>
+        <div class="callout-text"><strong>Admin controls include:</strong> Employee enrollment and offboarding, delivery schedule preferences, platform settings, and access to the aggregated employer dashboard. Your admin is the authoritative decision-maker for your organization's data on our platform.</div>
+      </div>
+    </section>
+
+    <!-- 5. How We Protect It -->
+    <section class="priv-section" id="how-we-protect">
+      <div class="section-header">
+        <div class="section-icon">🔐</div>
+        <div>
+          <div class="section-num">Section 05</div>
+          <h2 class="section-title">How We Protect Your Data</h2>
+        </div>
+      </div>
+
+      <p class="priv-lead">Our SOC 2 Type 1 certification confirms that the following controls are suitably designed and implemented. Our scheduled Type 2 audit will verify they operate effectively over time.</p>
+
+      <div class="priv-body">
+        <p><strong>Administrative safeguards:</strong> Access to systems containing client data is restricted to authorized personnel only. Employees undergo security awareness training and are bound by confidentiality obligations. Background checks are conducted for personnel with data access.</p>
+        <p><strong>Technical safeguards:</strong> Data is encrypted in transit and at rest. Access controls and authentication requirements limit who can access platform systems. Audit trails log access to sensitive data. Vulnerability management processes are in place.</p>
+        <p><strong>Incident response:</strong> We maintain documented incident response procedures. In the event of a data breach affecting your organization, we will notify you promptly and provide details sufficient to support your own response obligations.</p>
+      </div>
+
+      <div class="callout callout-orange">
+        <div class="callout-icon">📋</div>
+        <div class="callout-text"><strong>Procurement teams:</strong> Our SOC 2 Type 1 report is available under NDA. Please contact <a href="mailto:support@walnuteq.com" style="color:var(--orange-dark);font-weight:700">support@walnuteq.com</a> to request a copy. Our security questionnaire responses (CAIQ, SIG, or custom) are available upon request.</div>
+      </div>
+    </section>
+
+    <!-- 6. Infrastructure & Encryption -->
+    <section class="priv-section" id="infrastructure">
+      <div class="section-header">
+        <div class="section-icon">🏗️</div>
+        <div>
+          <div class="section-num">Section 06</div>
+          <h2 class="section-title">Infrastructure &amp; Encryption</h2>
+        </div>
+      </div>
+
+      <p class="priv-lead">Walnut EQ is built on cloud infrastructure with encryption applied at every layer — in transit and at rest.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Control</th>
+            <th>Implementation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Data in transit</strong></td>
+            <td>All data transmitted between clients, employees, and Walnut EQ systems is encrypted using TLS 1.2 or higher</td>
+          </tr>
+          <tr>
+            <td><strong>Data at rest</strong></td>
+            <td>Stored data is encrypted using AES-256 or equivalent industry-standard encryption</td>
+          </tr>
+          <tr>
+            <td><strong>Cloud infrastructure</strong></td>
+            <td>Hosted on enterprise cloud infrastructure with SOC 2 certified data centers, physical access controls, and redundant availability zones</td>
+          </tr>
+          <tr>
+            <td><strong>SMS delivery</strong></td>
+            <td>Message delivery handled through contracted SMS subprocessors bound by confidentiality. Phone numbers and message content are used solely for delivery</td>
+          </tr>
+          <tr>
+            <td><strong>Database access</strong></td>
+            <td>Production databases are not directly accessible from the internet. Access requires authentication through secured internal networks</td>
+          </tr>
+          <tr>
+            <td><strong>Backups</strong></td>
+            <td>Data is backed up regularly. Backup integrity is tested periodically as part of our business continuity procedures</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. Subprocessors -->
+    <section class="priv-section" id="subprocessors">
+      <div class="section-header">
+        <div class="section-icon">🔗</div>
+        <div>
+          <div class="section-num">Section 07</div>
+          <h2 class="section-title">Subprocessors</h2>
+        </div>
+      </div>
+
+      <p class="priv-lead">Walnut EQ uses a limited number of third-party subprocessors to deliver the service. All subprocessors are bound by confidentiality obligations and data protection requirements consistent with our own standards.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Purpose</th>
+            <th>Data Involved</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cloud infrastructure provider</strong></td>
+            <td>Hosting, storage, and compute for the Walnut EQ platform</td>
+            <td>All platform data — encrypted at rest</td>
+          </tr>
+          <tr>
+            <td><strong>SMS delivery provider</strong></td>
+            <td>Routing and delivery of wellness messages to employee phone numbers</td>
+            <td>Phone numbers and message content for delivery only</td>
+          </tr>
+          <tr>
+            <td><strong>Authentication provider</strong></td>
+            <td>Secure login for company admin accounts</td>
+            <td>Admin email addresses and authentication credentials</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-teal">
+        <div class="callout-icon">ℹ️</div>
+        <div class="callout-text">A complete, named subprocessor list is available upon request. Contact <a href="mailto:support@walnuteq.com" style="color:var(--teal-dark);font-weight:700">support@walnuteq.com</a>.</div>
+      </div>
+    </section>
+
+    <!-- 8. Vulnerability Management -->
+    <section class="priv-section" id="vuln-mgmt">
+      <div class="section-header">
+        <div class="section-icon">🔍</div>
+        <div>
+          <div class="section-num">Section 08</div>
+          <h2 class="section-title">Vulnerability Management</h2>
+        </div>
+      </div>
+
+      <p class="priv-lead">We maintain an ongoing vulnerability management program to identify and remediate security risks before they can be exploited.</p>
+
+      <div class="priv-body">
+        <p><strong>Security patching:</strong> Infrastructure and application components are patched on a regular schedule. Critical security patches are applied on an expedited basis.</p>
+        <p><strong>Responsible disclosure:</strong> We welcome security researchers who identify potential vulnerabilities. Please report findings to <a href="mailto:support@walnuteq.com" style="color:var(--teal);font-weight:700">support@walnuteq.com</a>. </p>
+      </div>
+    </section>
+
+    <!-- 9. Access Control -->
+    <section class="priv-section" id="access-control">
+      <div class="section-header">
+        <div class="section-icon">🔑</div>
+        <div>
+          <div class="section-num">Section 09</div>
+          <h2 class="section-title">Access Control</h2>
+        </div>
+      </div>
+
+      <p class="priv-lead">Access to client data and production systems is strictly controlled on a least-privilege basis — employees only access what they need to perform their specific role.</p>
+
+      <div class="priv-body">
+        <p><strong>Least-privilege access:</strong> Internal access to client data is limited to personnel with a documented business need. Access rights are reviewed regularly and revoked promptly upon role changes or departure.</p>
+        <p><strong>Multi-factor authentication:</strong> MFA is required for all internal access to systems containing client data and for production infrastructure access.</p>
+        <p><strong>Audit logging:</strong> Access to sensitive systems and client data is logged. Logs are retained and reviewed as part of our security monitoring program.</p>
+        <p><strong>Employee security:</strong> All personnel with data access complete security awareness training. Employees are bound by confidentiality obligations as a condition of employment or engagement.</p>
+        <p><strong>Offboarding:</strong> Access credentials are revoked within one business day of employee departure. System access is audited quarterly.</p>
+      </div>
+
+      <div class="callout callout-green">
+        <div class="callout-icon">✅</div>
+        <div class="callout-text"><strong>Important for HR buyers:</strong> No Walnut EQ employee can access individual employee survey responses linked to named individuals. Employer dashboards show only aggregated data, and our internal systems enforce the same separation.</div>
+      </div>
+    </section>
+
+    <!-- 10. Incident Response -->
+    <section class="priv-section" id="incident-response">
+      <div class="section-header">
+        <div class="section-icon">🚨</div>
+        <div>
+          <div class="section-num">Section 10</div>
+          <h2 class="section-title">Incident Response &amp; Business Continuity</h2>
+        </div>
+      </div>
+
+      <p class="priv-lead">We maintain documented procedures for responding to security incidents and service disruptions — so you know exactly what happens if something goes wrong.</p>
+
+      <div class="priv-body">
+        <p><strong>Incident response plan:</strong> Walnut EQ maintains a documented incident response plan covering detection, containment, eradication, recovery, and post-incident review. The plan is reviewed and tested at least annually.</p>
+        <p><strong>Breach notification:</strong> In the event of a security incident that affects your organization's data, we will notify you without undue delay and Notifications will include the nature of the incident, data categories affected, likely consequences, and remediation steps taken or planned.</p>
+        <p><strong>Business continuity:</strong> Walnut EQ maintains business continuity procedures designed to ensure service availability during disruptions. Our infrastructure uses redundant availability zones to minimize downtime risk.</p>
+      </div>
+
+      <div class="callout callout-teal">
+        <div class="callout-icon">📞</div>
+        <div class="callout-text">To report a suspected security incident involving Walnut EQ, contact <a href="mailto:support@walnuteq.com" style="color:var(--teal-dark);font-weight:700">support@walnuteq.com</a> immediately. For urgent matters, note "SECURITY INCIDENT" in the subject line.</div>
+      </div>
+    </section>
+
+    <!-- 11. Data Sharing -->
+    <section class="priv-section" id="data-sharing">
+      <div class="section-header">
+        <div class="section-icon">🔄</div>
+        <div>
+          <div class="section-num">Section 11</div>
+          <h2 class="section-title">Data Sharing</h2>
+        </div>
+      </div>
+
+      <p class="priv-lead">Walnut EQ does not sell employee data. We do not share individual employee data with third parties for advertising, research, or commercial purposes.</p>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Recipient</th>
+            <th>What Is Shared</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Your company admin dashboard</strong></td>
+            <td>Aggregated, anonymized wellness and readiness data — never individual named responses</td>
+            <td><span class="tag tag-yes"><span class="tag-dot"></span>Shared (anonymized)</span></td>
+          </tr>
+          <tr>
+            <td><strong>SMS delivery providers</strong></td>
+            <td>Phone numbers and message content for delivery only — bound by confidentiality</td>
+            <td><span class="tag tag-controlled"><span class="tag-dot"></span>Subprocessor</span></td>
+          </tr>
+          <tr>
+            <td><strong>Legal or regulatory authority</strong></td>
+            <td>Only if required by applicable law, with notice to client where permitted</td>
+            <td><span class="tag tag-controlled"><span class="tag-dot"></span>Legal obligation only</span></td>
+          </tr>
+          <tr>
+            <td><strong>Advertising networks</strong></td>
+            <td>—</td>
+            <td><span class="tag tag-no"><span class="tag-dot"></span>Never</span></td>
+          </tr>
+          <tr>
+            <td><strong>Third-party researchers</strong></td>
+            <td>—</td>
+            <td><span class="tag tag-no"><span class="tag-dot"></span>Never</span></td>
+          </tr>
+          <tr>
+            <td><strong>Survey response data sold or licensed</strong></td>
+            <td>Walnut EQ owns aggregated survey data but never sells, licenses, or shares it</td>
+            <td><span class="tag tag-no"><span class="tag-dot"></span>Never sold or shared</span></td>
+          </tr>
+          <tr>
+            <td><strong>Health insurers or health plans</strong></td>
+            <td>—</td>
+            <td><span class="tag tag-no"><span class="tag-dot"></span>Never</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 12. Data Retention -->
+    <section class="priv-section" id="retention">
+      <div class="section-header">
+        <div class="section-icon">🗂️</div>
+        <div>
+          <div class="section-num">Section 12</div>
+          <h2 class="section-title">Data Retention</h2>
+        </div>
+      </div>
+
+      <div class="priv-body">
+        <p>Walnut EQ retains client data for the duration of the active agreement and as necessary to fulfill contractual, legal, and compliance obligations.</p>
+        <p><strong>Upon termination of your Master Services Agreement,</strong> all Confidential Information — including employee data — will be destroyed or returned to your organization at your option, as described in your agreement.</p>
+        <p><strong>Employee offboarding:</strong> When an individual employee is removed from the platform by your company admin, their data is removed from active systems in accordance with our data retention schedules.</p>
+        <p>Specific retention periods by data type are available upon request. Contact <a href="mailto:support@walnuteq.com" style="color:var(--teal);font-weight:700">support@walnuteq.com</a>.</p>
+      </div>
+    </section>
+
+    <!-- 13. Employee Rights -->
+    <section class="priv-section" id="employee-rights">
+      <div class="section-header">
+        <div class="section-icon">👤</div>
+        <div>
+          <div class="section-num">Section 13</div>
+          <h2 class="section-title">Employee Rights</h2>
+        </div>
+      </div>
+
+      <p class="priv-lead">Individual employees enrolled in Walnut EQ have the following rights with respect to their data on the platform.</p>
+
+      <ul class="rights-list">
+        <li>
+          <span class="rights-dot">1</span>
+          <span><strong>Right to opt out.</strong> Walnut EQ is a push benefit — employees are automatically enrolled when added by their company admin. Employees may opt out at any time by replying STOP to any Walnut EQ message. No action is needed to receive messages, and opting out has no effect on employment status or access to other company benefits.</span>
+        </li>
+        <li>
+          <span class="rights-dot">2</span>
+          <span><strong>Right to deletion.</strong> Employees may request deletion of their personal data by contacting their company admin. Requests will be honored in accordance with our data retention schedule and applicable law.</span>
+        </li>
+        <li>
+          <span class="rights-dot">3</span>
+          <span><strong>Anonymity in employer reporting.</strong> No individual employee's survey responses are ever surfaced to employer dashboards. All employer-facing data is aggregated and anonymized across the workforce.</span>
+        </li>
+        <li>
+          <span class="rights-dot">5</span>
+          <span><strong>Push benefit model.</strong> Walnut EQ is delivered as a push benefit — employees are enrolled by their company and receive messages automatically. No opt-in is required. Employees may opt out at any time by replying STOP.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 14. Non-Clinical -->
+    <section class="priv-section" id="non-clinical">
+      <div class="section-header">
+        <div class="section-icon">📌</div>
+        <div>
+          <div class="section-num">Section 14</div>
+          <h2 class="section-title">Non-Clinical Statement</h2>
+        </div>
+      </div>
+
+      <div class="callout callout-orange">
+        <div class="callout-icon">⚠️</div>
+        <div class="callout-text"><strong>Important:</strong> Walnut EQ is an educational and informational digital platform focused on general wellness and emotional intelligence development. Our services are non-clinical in nature and <strong>do not constitute healthcare, medical advice, mental health advice, diagnosis, treatment, counseling, or therapy.</strong> Walnut EQ is not a substitute for professional healthcare or mental health services.</div>
+      </div>
+
+      <div class="priv-body" style="margin-top:20px">
+        <p>Walnut EQ does not process Protected Health Information (PHI) as defined under HIPAA. Because we do not provide clinical services or collect PHI, we are not a HIPAA covered entity and are not subject to HIPAA obligations. This is a deliberate design choice — not a gap in compliance.</p>
+        <p>If an employee is experiencing a mental health crisis or requires clinical care, they should contact a licensed healthcare provider, their primary care physician, or a crisis line such as the 988 Suicide &amp; Crisis Lifeline (call or text 988).</p>
+      </div>
+    </section>
+
+    <!-- 15. Governing Law -->
+    <section class="priv-section" id="governing-law">
+      <div class="section-header">
+        <div class="section-icon">⚖️</div>
+        <div>
+          <div class="section-num">Section 15</div>
+          <h2 class="section-title">Governing Law &amp; Jurisdiction</h2>
+        </div>
+      </div>
+
+      <div class="priv-body">
+        <p>This Privacy Policy and all data practices described herein are governed by and construed in accordance with the laws of the <strong>State of Delaware</strong>, without giving effect to principles of conflicts of law.</p>
+        <p>Walnut EQ's Master Services Agreement, which governs the relationship between Walnut EQ and client organizations, incorporates these privacy commitments by reference. In the event of any conflict between this policy and the terms of a signed MSA, the MSA controls.</p>
+        <p>Walnut EQ is incorporated in the State of Delaware and operates from <strong>8 The Green, Dover, DE 19901, United States of America.</strong></p>
+      </div>
+    </section>
+
+    <!-- 16. Contact -->
+    <section class="priv-section" id="contact-privacy">
+      <div class="section-header">
+        <div class="section-icon">✉️</div>
+        <div>
+          <div class="section-num">Section 16</div>
+          <h2 class="section-title">Contact &amp; Privacy Requests</h2>
+        </div>
+      </div>
+
+      <div class="priv-body">
+        <p>For privacy inquiries, data deletion requests, SOC 2 report requests, or security questionnaire responses, please contact us below.</p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-card-text">
+          <div class="contact-card-title">Get in touch with our privacy team</div>
+          <div class="contact-card-sub">
+            All inquiries: <a href="mailto:support@walnuteq.com" style="color:var(--teal-mid);font-weight:700">support@walnuteq.com</a>
+          </div>
+        </div>
+        <a href="mailto:support@walnuteq.com" class="btn-orange-sm">Get In Touch</a>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-in">
+    <div class="footer-brand">
+      <div class="footer-mark-sm">🧠</div>
+      <div class="footer-wm"><span class="w">WALNUT&nbsp;</span><span class="e">EQ</span></div>
+    </div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#faq">FAQ</a>
+      
+      <a href="index.html#pricing">Pricing</a>
+    </div>
+    <div class="footer-copy">© 2026 Walnut EQ · 8 The Green, Dover, DE 19901</div>
+  </div>
+</footer>
+
+<script>
+// Highlight active sidebar item on scroll
+const sections = document.querySelectorAll('.priv-section');
+const navLinks = document.querySelectorAll('.sidebar-nav a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => link.classList.remove('active'));
+      const id = entry.target.getAttribute('id');
+      const active = document.querySelector(`.sidebar-nav a[href="#${id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
